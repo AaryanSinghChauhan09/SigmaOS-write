@@ -182,15 +182,15 @@ Backend::Backend(QObject *parent) : QObject(parent) {
     connect(&m_fileWatcher, &QFileSystemWatcher::directoryChanged, &m_fileCheckTimer,
             qOverload<>(&QTimer::start));
 
-    loadOmarchyTheme();
-    watchOmarchyTheme();
+    loadSigmaOSTheme();
+    watchSigmaOSTheme();
     // Switching themes touches several watched paths in a row, and the theme
     // folder can be briefly missing, so reload once the burst has settled.
     m_themeReloadTimer.setSingleShot(true);
     m_themeReloadTimer.setInterval(100);
     connect(&m_themeReloadTimer, &QTimer::timeout, this, [this]() {
-        loadOmarchyTheme();
-        watchOmarchyTheme();
+        loadSigmaOSTheme();
+        watchSigmaOSTheme();
     });
     connect(&m_themeWatcher, &QFileSystemWatcher::fileChanged, &m_themeReloadTimer,
             qOverload<>(&QTimer::start));
@@ -229,7 +229,7 @@ QString Backend::fileName() const {
 
 void Backend::setDarkMode(bool darkMode) {
     m_systemDarkMode = darkMode;
-    loadOmarchyTheme();
+    loadSigmaOSTheme();
 }
 
 void Backend::setDesktopTextScale(qreal textScale) {
@@ -1097,7 +1097,7 @@ QString Backend::tomlValue(const QString &text) {
     return close < 0 ? value : value.mid(1, close - 1);
 }
 
-void Backend::loadOmarchyTheme() {
+void Backend::loadSigmaOSTheme() {
     const QString colorsPath = QDir::homePath()
         + QStringLiteral("/.local/state/sigmaos/current/theme/colors.toml");
     QString themeMode;
@@ -1187,7 +1187,7 @@ void Backend::loadOmarchyTheme() {
     applyColor(m_themeSelectionForeground, brightForeground);
     applyColor(m_themeSelectionForeground, selectionForeground);
 
-    // Omarchy themes name a lighter background for panels like the one code
+    // SigmaOS themes name a lighter background for panels like the one code
     // sits on, so use the shade the theme chose. Not every theme sets the key,
     // and a few set it to the page background, which would leave code with no
     // panel at all: mix a shade of the page towards the text for those. Mixing,
@@ -1212,7 +1212,7 @@ void Backend::loadOmarchyTheme() {
         emit themeColorsChanged();
 }
 
-void Backend::watchOmarchyTheme() {
+void Backend::watchSigmaOSTheme() {
     const QStringList watched = m_themeWatcher.files() + m_themeWatcher.directories();
     if (!watched.isEmpty())
         m_themeWatcher.removePaths(watched);

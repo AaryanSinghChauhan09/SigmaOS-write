@@ -20,7 +20,7 @@ int main(int argc, char *argv[]) {
     if (const std::optional<int> exitCode = Cli::handleArguments(argc, argv))
         return *exitCode;
 
-    // Omarchy asks Qt for GTK 3 dialogs, which run inside this process, and a
+    // SigmaOS asks Qt for GTK 3 dialogs, which run inside this process, and a
     // long-standing GTK 3 file chooser assertion aborts the whole app, unsaved
     // text and all. The desktop portal shows the same chooser from a process
     // of its own.
@@ -42,7 +42,7 @@ int main(int argc, char *argv[]) {
     QQuickStyle::setStyle(QStringLiteral("Material"));
 
     // Installed before anything is translated, and every qsTr() binding is
-    // re-evaluated when the Omarchy language changes.
+    // re-evaluated when the SigmaOS language changes.
     Translator translator;
     app.installTranslator(&translator);
 

@@ -158,15 +158,15 @@ private:
     void unwatchFiles();
     void watchCurrentFile();
     void checkWatchedFile();
-    void loadOmarchyTheme();
-    void watchOmarchyTheme();
+    void loadSigmaOSTheme();
+    void watchSigmaOSTheme();
 
     QUrl m_fileUrl;
     bool m_modified = false;
     QString m_status;
     int m_wordCount = 0;
     bool m_darkMode = true;
-    // The desktop's light/dark setting, used when the Omarchy theme names none.
+    // The desktop's light/dark setting, used when the SigmaOS theme names none.
     bool m_systemDarkMode = true;
     qreal m_desktopTextScale = 1.0;
     qreal m_textZoom = 1.0;

@@ -212,7 +212,7 @@ static QStringList catalogProblems(const QString &folder) {
         if (code == QLatin1String("en"))
             continue;
         if (!codes.contains(code)) {
-            problems << file.fileName() + QStringLiteral(": not one of Omarchy's language codes");
+            problems << file.fileName() + QStringLiteral(": not one of SigmaOS's language codes");
             continue;
         }
         const QJsonObject catalog = readCatalog(file.filePath(), &problems);
@@ -1540,7 +1540,7 @@ private slots:
         QVERIFY(qputenv("HOME", homeDirectory.path().toUtf8()));
 
         const QString themeDirectory = homeDirectory.path()
-            + QStringLiteral("/.local/state/omarchy/current/theme");
+            + QStringLiteral("/.local/state/sigmaos/current/theme");
         QVERIFY(QDir().mkpath(themeDirectory));
 
         Backend backend;
@@ -1820,7 +1820,7 @@ private slots:
         QCOMPARE(Backend::readableOn(QStringLiteral("#112233")), QStringLiteral("white"));
     }
 
-    void loadsCurrentOmarchyTheme() {
+    void loadsCurrentSigmaOSTheme() {
         ScopedTheme theme(
             "mode = \"light\"\n"
             "accent = \"#112233\"\n"
@@ -1890,7 +1890,7 @@ private slots:
         QVERIFY(qputenv("HOME", homeDirectory.path().toUtf8()));
 
         const QString themeDirectory = homeDirectory.path()
-            + QStringLiteral("/.local/state/omarchy/current/theme");
+            + QStringLiteral("/.local/state/sigmaos/current/theme");
         QVERIFY(QDir().mkpath(themeDirectory));
 
         QFile colorsFile(themeDirectory + QStringLiteral("/colors.toml"));
@@ -2739,7 +2739,7 @@ private slots:
     void translatorFollowsALanguageSwitch() {
         QTemporaryDir dir;
         const QString language = dir.path() + QStringLiteral("/language");
-        // omarchy-language replaces the file, which drops it from a watch.
+        // sigmaos-language replaces the file, which drops it from a watch.
         const auto pick = [&](const QByteArray &code) {
             writeFile(dir.path() + QStringLiteral("/next"), code + "\n");
             QFile::remove(language);
@@ -2811,7 +2811,7 @@ private slots:
                                         QStringLiteral("da: &Save: needs an access key"),
                                         QStringLiteral("pl: %n Words: needs exactly the plural forms few, many, one, other"),
                                         QStringLiteral("pl: Open %1: has other placeholders than the English"),
-                                        QStringLiteral("xx.json: not one of Omarchy's language codes")}));
+                                        QStringLiteral("xx.json: not one of SigmaOS's language codes")}));
     }
 
     void everyCatalogIsCompiledIn() {
@@ -3030,7 +3030,7 @@ private slots:
         QVERIFY(editor);
         QCOMPARE(editor->property("font").value<QFont>().pixelSize(), 20);
 
-        // `omarchy display text size 16` sets the GNOME factor to 16/12.
+        // `sigmaos display text size 16` sets the GNOME factor to 16/12.
         backend.setDesktopTextScale(16.0 / 12.0);
         QCOMPARE(window->property("editorFontPixelSize").toInt(), 27);
         QCOMPARE(editor->property("font").value<QFont>().pixelSize(), 27);
@@ -4057,7 +4057,7 @@ private:
     struct ScopedTheme {
         explicit ScopedTheme(const QByteArray &palette) {
             const QString themeDirectory = home.path()
-                + QStringLiteral("/.local/state/omarchy/current/theme");
+                + QStringLiteral("/.local/state/sigmaos/current/theme");
             QFile colorsFile(themeDirectory + QStringLiteral("/colors.toml"));
             ok = home.isValid() && QDir().mkpath(themeDirectory)
                 && qputenv("HOME", home.path().toUtf8())
