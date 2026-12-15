@@ -1,10 +1,17 @@
 [component]
-name = "sigmaos-write"
-id = "sigmaos-write"
-kind = "component"
+name = "SigmaOS-write"
+tier = 2
+stability = "stable"
+language = "rust"
 license = "GPL-3.0-or-later"
+description = "write(1)-compatible terminal message sender"
+upstream = []
 
-[component.metadata]
-category = "sigmaos"
-branch = "main"
-docs = "github-wiki"
+[contract]
+provides = ["write"]
+depends_on = []
+
+[maturity]
+status = "Implemented"
+test_evidence = "cargo test"
+next_milestone = "Maintained"

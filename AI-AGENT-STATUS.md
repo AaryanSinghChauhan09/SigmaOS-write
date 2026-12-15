@@ -7,20 +7,18 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## Current working status
 
 - **Component:** SigmaOS-write
-- **Description:** (no description)
-- **Implementation:** No source files detected (meta/docs only)
-- **Language:** shell · **Maturity:** unknown
-- **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** docs: add STATUS.md with status, connections, AI rules, and roadmap (2026-12-08)
-- **Working tree:** clean
+- **Description:** write(1)-compatible terminal message sender
+- **Implementation:** Rust crate — `src/lib.rs` + `src/main.rs`
+- **Language:** rust · **Maturity:** Implemented
+- **Tests:** `tests/` present · **CI workflows:** `component-ci.yml`
+- **Working tree:** clean (pending first commit)
 
 ## Connection status
 
 - **Origin:** https://github.com/AaryanSinghChauhan09/SigmaOS-write.git
-- **Unpushed commits:** 0
 - **Registry:** declared in COMPONENTS.toml
 - **Interconnect:** `tools-sigmaos.sh` present
-- **Provides:** —
+- **Provides:** write
 - **Depends on:** —
 
 ## AI agent rules for future development
@@ -31,15 +29,12 @@ Fleet-wide rules (apply to every change in this repo):
 
 - SigmaOS-native code and docs only — no upstream project references;
   GPL-3.0-or-later; SigmaOS identity.
-- `#![forbid(unsafe_code)]` at crate root (kernel/MM/driver modules excepted).
+- `#![forbid(unsafe_code)]` for pure-Rust modules; `unsafe` is confined to
+  FFI blocks (utmpx, termios, ttyname, signal handlers, strerror).
 - NO DEMO & NO STUB — real working code only; every change must build and
-  pass tests before commit.
-- AAA test pattern; run `cargo build`, `cargo test`,
-  `cargo clippy -- -D warnings`, `cargo fmt` (or the repo's equivalent
-  gates) before committing.
-- Keep `COMPONENT.toml`, `README.md` (`## See Also`), `tools-sigmaos.sh`,
-  and `AGENTS.md` truthful and current.
-- Single `main` branch; feature branches only for work needing tests.
-- Never commit secrets/keys/tokens — env vars or a secret manager only.
-- Component docs live in the GitHub Wiki; this file is generated status,
-  not prose documentation.
+  pass tests (AAA pattern).
+- Fail-fast errors; secure defaults; least privilege.
+- Single `main` branch per repository; feature branches only for work
+  needing tests, merged after tests pass.
+- Keep `COMPONENT.toml`, `README.md`, `STATUS.md`, and `tools-sigmaos.sh`
+  up to date.

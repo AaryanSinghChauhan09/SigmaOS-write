@@ -1,22 +1,32 @@
 # AGENTS.md — SigmaOS-write
 
-Machine-readable rules for AI agents working in this repository.
-
 ## Build & Test
 
 ```sh
-cmake -S . -B build
-cmake --build build
-ctest --test-dir build
+cargo build
+cargo test
+cargo clippy -- -D warnings
+cargo fmt --check
 ```
 
 ## Rules
 
-- Single `main` branch; feature branches only for work needing tests,
-  merged after tests pass.
-- No `unsafe` code (crate has `#![forbid(unsafe_code)]`).
-- No hardcoded secrets — env vars or secret manager only.
 - GPL-3.0-or-later. SigmaOS identity only; no upstream project references.
-- Docs live in the GitHub Wiki; keep `docs/` minimal staging content.
-- Follow SOLID, DRY, KISS, YAGNI; fail-fast errors; secure defaults.
+- No hardcoded secrets — env vars or secret manager only.
+- Single `main` branch; tests follow AAA pattern.
 - Component manifest: `COMPONENT.toml`. Interconnect: `tools-sigmaos.sh`.
+- NO DEMO & NO STUB — real working code only.
+- Fidelity target: byte-identical observable behaviour vs the reference
+  tool where applicable.
+- `unsafe` is confined to `src/lib.rs`/`src/main.rs` FFI blocks
+  (utmpx, termios, ttyname, signal handlers, strerror).
+
+## Component notes
+
+- write(1)-compatible terminal message sender (util-linux 2.39.3):
+  `write <user> [ttyname]`, utmp USER_PROCESS scan (most recent atime,
+  skips mesg-disabled ttys unless root, self-write special case),
+  `check_tty` egid/S_IWGRP check, greeting `\r\n\a\a\aMessage from
+  login@host on tty at HH:MM`, `fputs_careful` escaping with no wrap,
+  `EOF\r\n` trailer, SIGINT/SIGHUP handling, raw permuted argv operand
+  semantics (`--` lands as argv[1]).

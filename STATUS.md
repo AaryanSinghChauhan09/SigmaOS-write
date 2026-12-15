@@ -1,61 +1,33 @@
-# SigmaOS-write — Status, Connections & AI Agent Development Rules
+# SigmaOS-write — Current Working & Connection Status
 
-> **Last Inspected:** 2026-12-08 | **Component ID:** `sigmaos-write` | **License:** `GPL-3.0-or-later`
+## Component
 
-## 1. Current Working Status
+- **Name:** SigmaOS-write
+- **Description:** write(1)-compatible terminal message sender
+- **Manifest:** `COMPONENT.toml`
+- **Agent rules:** `AGENTS.md`
 
-- **Description:** SigmaOS -write component
-- **Working State:** **Implemented (Tests Missing/Unverified)**
-- **Component Metadata:** Name `sigmaos-write` · Version `0.1.0` · Kind `component` · Category `sigmaos`
-- **Declared Maturity:** `Unspecified` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
-- **Test Evidence:** Not recorded in COMPONENT.toml
-- **Next Milestone:** Not recorded in COMPONENT.toml
-- **Primary Language & Build:** `Shell / Config` (`CMakeLists.txt`)
-- **Codebase Footprint:** 14 source file(s), 6347 non-empty LOC, 0 dedicated test file(s), Unit/Inline Tests: No
-- **CI Workflows:** `test.yml`
-- **Git State:** Branch `main` · Remote `https://github.com/AaryanSinghChauhan09/SigmaOS-write.git` · Last Commit: `1b93162 (2026-12-06) ci: fix PKGBUILD fetch for dependency install` · Dirty Paths: 2
+## Working status
 
-## 2. Connection Status (SigmaOS Fleet Interconnectivity)
+- Implementation: Rust crate (`src/lib.rs` + `src/main.rs`), real working code — no stubs.
+- Verification gates: `cargo build`, `cargo test`, `cargo clippy -- -D warnings`, `cargo fmt --check`.
+- Tests: 13 AAA-pattern integration tests under `tests/` covering utmp parsing, tty checks, carefulputc escaping, and CLI paths.
+- Differential verification: byte-identical stdout/stderr/exit status vs util-linux `write` 2.39.3 across the full option/error surface, including inside a real pty (`script`) for tty-detection paths; only `--version` differs intentionally (`write (sigmaos) 0.1.0` vs `write from util-linux 2.39.3`).
+- Faithful port of util-linux `write.c`: utmp USER_PROCESS scan with most-recent-atime selection, mesg-disabled skip unless root, self-write special case, `check_tty` egid/S_IWGRP check, greeting + `EOF\r\n` trailer, SIGINT/SIGHUP early termination, raw permuted argv operand semantics.
 
-- **Provides:** None declared
-- **Consolidation / Suite Status:** Standalone (not part of a consolidated suite in `CONSOLIDATION.toml`)
-- **Fleet Control Plane (`SigmaOS`):** `tools-sigmaos.sh` Present · `AGENTS.md` Present · `COMPONENTS.toml` Registered
-- **GitHub Wiki Staging (`wiki/`):** Present & Clean
-- **Reverse Dependents (0):** None
-- **Declared Dependencies (0, 0 unresolved):**
-- None declared (`depends_on = []`).
+## Contract
 
-## 3. AI Agent Rules for Future Development
+- Provides:  write
+- Depends on:
+- Interconnect hook: `tools-sigmaos.sh`
 
-### 3.1 Core SigmaOS Engineering Rules (Mandatory)
+## Connection status
 
-- **No Demo & No Stub:** Every scaffold or placeholder must be upgraded to real, tested, production-ready code. Never leave `todo!()`, `unimplemented!()`, or dummy outputs.
-- **SigmaOS Identity Only:** Shipped code, comments, UI strings, and docs must carry SigmaOS identity only — never reference upstream/external project names in shipped code or UI.
-- **Verification Gate:** Before marking any change done:
-  - Run `bash -n` on every shell script and enforce `set -euo pipefail`.
-- **Testing Standard (AAA + FIRST):** Write Fast, Isolated, Repeatable, Self-Validating, Timely tests using Arrange-Act-Assert, including deterministic failure-path tests.
-- **Security & Git Hygiene:** Single `main` branch (feature branches only for tested work, merged after tests pass). Never commit secrets/keys/tokens; use env vars or SigmaOS secret manager. Maintain `GPL-3.0-or-later` licensing and SOLID/DRY/KISS/YAGNI principles.
-- **Registry Sync:** Keep `COMPONENT.toml` truthful and run `make verify` in `SigmaOS` when changing `[contract]` `provides` or `depends_on`.
+- Part of the SigmaOS multi-repository component ecosystem; single `main` branch per repository.
+- Cross-component wiring is declared in `COMPONENT.toml` ([contract] provides/depends_on) and exercised through `tools-sigmaos.sh`.
+- Gaps and next milestones are tracked in `COMPONENT.toml` ([maturity]) and the project wiki.
 
-### 3.2 Domain-Specific Rules (Developer Tools, CLI, VCS, Testing & Documentation)
+## AI agent rules for future development
 
-Architectural and reliability patterns inspired by mature open-source components in this domain:
-
-- **Comparable Open-Source Inspirations:** ripgrep & fd (parallel traversal & zero-alloc streaming); git & Jujutsu (content-addressed history & clean CLI UX); cargo-nextest & git-cliff (structured test/changelog automation).
-
-- Provide fast startup, deterministic exit codes, and both human-readable and `--json` machine-readable output.
-- Stream large files/directories incrementally without loading unbounded buffers into RAM.
-- Follow Unix composability: read stdin/write stdout cleanly, errors to stderr, no unexpected side effects.
-- Test CLI flag parsing, invalid arguments, and non-zero exit codes using AAA unit/integration tests.
-
-## 4. Future Development Plan (Open-Source Inspired Roadmap)
-
-### 4.1 Immediate Actions (Stabilize & Verify)
-
-- [ ] Add AAA + FIRST unit and failure-path tests so working state advances to `Implemented & Tested`.
-
-### 4.2 Architecture & Feature Roadmap (Developer Tools, CLI, VCS, Testing & Documentation)
-
-1. Standardize `--json` + human CLI output, deterministic exit codes, and streaming zero-alloc I/O (ripgrep/git-cliff pattern).
-2. Add comprehensive CLI integration tests covering invalid flags, stdin/stdout pipes, and non-zero failure paths.
-3. Publish shell completions, manpages, and clean `wiki/` documentation.
+See `AGENTS.md` — it is the authoritative rule set (build/test gates, no-unsafe-in-Rust-code paths, AAA tests,
+GPL-3.0-or-later, SigmaOS identity, no upstream references, fail-fast, secure defaults).

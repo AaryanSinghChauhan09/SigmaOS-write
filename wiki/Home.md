@@ -1,12 +1,13 @@
 # SigmaOS-write
 
-SigmaOS -write component.
+write(1)-compatible terminal message sender.
 
 ## Overview
 
-`SigmaOS-write` is a SigmaOS component repository. It follows the fleet-wide
-engineering principles: single responsibility, fail-fast errors, secure
-defaults, AAA-tested code, and SigmaOS identity only.
+`SigmaOS-write` is a faithful Rust port of the `write` utility: it sends
+a message from one logged-in user to another user's terminal, using utmp
+records to locate the recipient's tty and checking writability before
+delivery.
 
 ## Component Contract
 

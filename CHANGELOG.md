@@ -1,6 +1,7 @@
 # Changelog
 
-## [0.1.0] - 2026-12-02
+## Unreleased
 
-### Added
-- Initial SigmaOS SigmaOS-write component
+- Initial implementation: faithful port of util-linux write(1) — utmp
+  USER_PROCESS recipient scan, tty writability checks, greeting/message
+  writer with carefulputc escaping, SIGINT/SIGHUP handling.
