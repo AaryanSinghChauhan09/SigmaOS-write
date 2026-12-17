@@ -30,3 +30,7 @@ cargo fmt --check
   login@host on tty at HH:MM`, `fputs_careful` escaping with no wrap,
   `EOF\r\n` trailer, SIGINT/SIGHUP handling, raw permuted argv operand
   semantics (`--` lands as argv[1]).
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-write-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
