@@ -1,6 +1,6 @@
 ---
 name: sigmaos-write-maintenance
-description: Maintain SigmaOS-write (system): write(1)-compatible terminal message sender
+description: "Maintain SigmaOS-write (system): write(1)-compatible terminal message sender"
 ---
 
 # SigmaOS-write Maintenance & Parity Skill
