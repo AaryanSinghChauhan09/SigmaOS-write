@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2021"
 rust-version = "1.75"
 authors = ["SigmaOS Contributors"]
-description = "SigmaOS write — send a message to another user"
+description = "write(1)-compatible terminal message sender"
 license = "GPL-3.0-or-later"
 publish = false
 
