@@ -17,7 +17,7 @@
 
 ## Contract
 
-- Provides:  write
+- Provides:  `write`
 - Depends on:
 - Interconnect hook: `tools-sigmaos.sh`
 
