@@ -1,31 +1,42 @@
 # SigmaOS-write
 
-write(1)-compatible terminal message sender.
+> `write(1)`-compatible terminal message sender
 
-Part of the SigmaOS multi-repository component ecosystem.
+Sends a message to another user on the same system — writes to their
+terminal (`/dev/pts/N` or tty) or delivers it through the write-message
+convention used by `mesg`/`wall`-style tools.
 
-## Usage
+## Details
 
-```sh
-write USER [TTYNAME]
-```
-
-Sends a message to another user's terminal. The message is typed on the
-sender's stdin and terminated with `EOF` on a line by itself.
+- **Kind:** binary + library (`sigmaos-write`)
+- **Language:** Rust
+- **Maturity:** Implemented — `cargo test`
+- **License:** GPL-3.0-or-later
 
 ## Build & Test
 
 ```sh
-cargo build
+cargo build --release
 cargo test
+cargo clippy -- -D warnings
+cargo fmt --check
 ```
 
-## License
+## Usage
 
-GPL-3.0-or-later — see [LICENSE](LICENSE).
+```sh
+write <user> [tty]
+write --help
+write --version
+```
+
+Reads the message from stdin and writes it to the target user's terminal,
+respecting `mesg` write-permission conventions.
+
+## What's next
+
+Maintained — tracked in `COMPONENT.toml`.
 
 ## See Also
 
-- [SigmaOS](https://github.com/AaryanSinghChauhan09/SigmaOS) — fleet connector & registry
-- [SigmaOS-meta](https://github.com/AaryanSinghChauhan09/SigmaOS-meta) — fleet status & agent guide
-- [SigmaOS-ISO](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO) — bootable images + installers
+- [SigmaOS-messaging](https://github.com/AaryanSinghChauhan09/SigmaOS-messaging)
