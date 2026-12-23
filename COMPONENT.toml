@@ -8,7 +8,7 @@ description = "write(1)-compatible terminal message sender"
 upstream = []
 
 [contract]
-provides = ["write"]
+provides = ["sigmaos-write", "write"]
 depends_on = []
 
 [maturity]
