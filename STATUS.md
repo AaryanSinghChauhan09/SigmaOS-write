@@ -13,7 +13,7 @@
 - Verification gates: `cargo build`, `cargo test`, `cargo clippy -- -D warnings`, `cargo fmt --check`.
 - Tests: 13 AAA-pattern integration tests under `tests/` covering utmp parsing, tty checks, carefulputc escaping, and CLI paths.
 - Differential verification: byte-identical stdout/stderr/exit status vs util-linux `write` 2.39.3 across the full option/error surface, including inside a real pty (`script`) for tty-detection paths; only `--version` differs intentionally (`write (sigmaos) 0.1.0` vs `write from util-linux 2.39.3`).
-- Faithful port of util-linux `write.c`: utmp USER_PROCESS scan with most-recent-atime selection, mesg-disabled skip unless root, self-write special case, `check_tty` egid/S_IWGRP check, greeting + `EOF\r\n` trailer, SIGINT/SIGHUP early termination, raw permuted argv operand semantics.
+- SigmaOS-native `write`: utmp USER_PROCESS scan with most-recent-atime selection, mesg-disabled skip unless root, self-write special case, `check_tty` egid/S_IWGRP check, greeting + `EOF\r\n` trailer, SIGINT/SIGHUP early termination, raw permuted argv operand semantics.
 
 ## Contract
 
