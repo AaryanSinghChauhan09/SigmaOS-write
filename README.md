@@ -39,4 +39,4 @@ Maintained — tracked in `COMPONENT.toml`.
 
 ## See Also
 
-- [SigmaOS-messaging](https://github.com/AaryanSinghChauhan09/SigmaOS-messaging)
+- [SigmaOS-element](https://github.com/AaryanSinghChauhan09/SigmaOS-element)
