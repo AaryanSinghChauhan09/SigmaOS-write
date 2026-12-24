@@ -11,8 +11,8 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** Rust — 3 source file(s), ~750 LOC + 1 shell script(s), ~4 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** docs(readme): fix dead See Also links to renamed repos (2026-12-23)
-- **Working tree:** clean
+- **Last commit:** skills: add Pop!_OS and Bodhi Linux parity benchmarks (2026-12-24)
+- **Working tree:** 1 uncommitted change(s)
 
 ## Connection status
 
@@ -20,7 +20,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Unpushed commits:** 0
 - **Registry:** declared in COMPONENTS.toml
 - **Interconnect:** `tools-sigmaos.sh` present
-- **Provides:** write
+- **Provides:** sigmaos-write, write
 - **Depends on:** —
 
 ## What's next
