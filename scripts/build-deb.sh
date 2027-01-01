@@ -89,7 +89,7 @@ Section: utils
 Priority: optional
 Depends: libc6
 Description: write(1)-compatible terminal message sender
- write(1)-compatible terminal message sender
+ SigmaOS component: write(1)-compatible terminal message sender
 CTL
 
 PKG_DESC="$(sed -n 's/^Description: //p' "${STAGE}/DEBIAN/control" | head -1)"
