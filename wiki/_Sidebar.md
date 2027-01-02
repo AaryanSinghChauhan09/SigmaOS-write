@@ -1,6 +1,7 @@
 ## SigmaOS-write
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-write — Development Plan
 - [write_Wiki](write_Wiki.md) — SigmaOS-write Component Wiki
 
 ## Fleet
